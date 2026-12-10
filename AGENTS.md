@@ -14,15 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nav__bar` `.nav__toggle` `.menu` `.menu__close`
-  - `section-script:contact`: `.contact__status` `data-msg-ok` `data-msg-error`
-  - `scene-script:listen`: `.listen__panel--voice` `.listen__panel--read` `.listen__track--voice` `.listen__track--read` `.listen__row` `.m-caption__text` `.listen__wave`
-  - `scene-script:calls`: `.calls__list`
-  - `scene-script:tune`: `.tune__stage` `.tune__slider` `.tune__thumb` `data-8b-section` `.calls__aside` `.calls__sticky` `.phone__screen`
-  - `scene-script:rooms`: `.rooms__track` `.rooms__place` `.rooms__talk`
-  - `scene-script:setup`: `.setup__steps`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Friday at ten` is 13, `works for me.` is 13, `Linea` is 5.
 - The phone, the waveform, the settings controls and the step cards are HTML and CSS, not images: change their text in place and recolour them through the CSS variables.
 - The contact form's thank-you and error texts are in data-msg-ok and data-msg-error on the <form>.
@@ -38,7 +30,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - "Get Linea free" in call-to-action: now #hero (back to the top); owner's target: your sign-up page or app store URL.
 - "Book a captioned call" in contact: now #contact-form; owner's target: your booking or calendar URL, or keep it pointing at the form.
 - Privacy, Terms and Emergency calling in the footer: now #hero; owner's target: your own legal pages.
-- The form in `#contact` (fields `name`, `email`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `email`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Linea (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (9, Unsplash: hero 1, in-person 5, testimonials 1, call-to-action 1, contact 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

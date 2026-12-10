@@ -1,6 +1,6 @@
 # Free HTML app landing page template with scroll animations and no libraries
 
-App landing page template: a free HTML page for a mobile app or SaaS product with a free plan or a sign-up. A phone drawn in HTML fills with a call as you scroll, across ten sections in warm paper, navy and espresso with one green accent. The motion runs on CSS with no JavaScript libraries, in one file of about 35 KB gzipped that Claude Code, Cursor or Codex reads whole.
+App landing page template: a free HTML page for a mobile app or SaaS product. Among the free templates here, this is the one that shows an app at work: a phone drawn in HTML fills with a call as you scroll, in warm paper, navy and espresso with one green accent. CSS motion, no libraries, one file of about 35 KB gzipped.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![one HTML file: no build](https://img.shields.io/badge/one%20HTML%20file-no%20build-orange) ![dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
 
@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Rework it into a landing page for <my app or SaaS product: what it does, who it is for, prices, where people sign up or download, the features, real reviews, support contacts>. Replace first the brand name, headline, features, the phone's call, reviews and clinician quote. Keep the section ids, the classes AGENTS.md lists, the phone step numbers and the section order; set each length number to its line's character count. Motion is CSS scroll-driven animation plus the inline kit: keep the gate script and the data-8b attributes; add no library. Never invent ratings, reviews, prices, store links or contacts; ask me.
 ```
 
-Vibe coding this app landing page template for Claude Code, Cursor or Codex goes in a clear order. First the brand name, the headline and the five demo features change; then the phone's call is rewritten to show your own product. Keep the section ids, the data-step numbers that tie each feature to a phone element and the data-ctl controls. Three --len attributes size the two sample lines and the footer wordmark; set each to its line's character count. The rating, the eight reviews, the clinician quote and the free-plan and privacy claims are invented, so the agent has to ask for real ones and may not make up a number, a review or an endorsement.
+Vibe coding this app landing page template with Claude Code, Cursor or Codex goes smoothly in a set order. Start by changing the brand name, the headline and the five demo features; next rewrite the phone's call so it shows your own product. Leave alone the section ids, the data-step numbers that tie each feature to a phone element and the data-ctl controls. Three --len attributes size the two sample lines and the footer wordmark; set each to its line's character count. The rating, the eight reviews, the clinician quote and the free-plan and privacy claims are invented, so the agent has to ask for real ones and may not make up a number, a review or an endorsement.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=app-landing-page-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -68,12 +68,12 @@ No. It is only the website for an app: one MIT licensed HTML file that you host 
 **Can I use it as a SaaS landing page template?**  
 Yes. For a SaaS website template the question is whether your features can be shown one at a time on a screen. If so, replace the captioning demo with your own: the call on the phone, the eight settings rows and the five in-person places. AGENTS.md has the steps for removing a section you do not need.
 
-**Where do the Get the app buttons lead?**  
-Only within the page. The nav, menu, hero, calls and footer calls to action jump to the closing call to action, and the button inside it scrolls back up to the hero. There are no store badges or sign-up links yet, so point each one at your store or sign-up URL.
+**Does it include App Store and Google Play badges?**  
+No. The nav, menu, hero, calls and footer calls to action only jump to the closing call to action, and the button inside it scrolls back up to the hero. Replace each target with your store page or sign-up URL, and add the official store badges.
 
 ## Is it the right base?
 
-This is the light build: the same look and scroll behaviour, with no animation library and no script from a CDN. It downloads about 35 KB of code gzipped in one file, where the GSAP version needs about 80 KB and four more requests. Use it when visitors should watch an app work before a download or free sign-up; a gadget with a pre-order button fits the [product launch](https://8b.com/templates/hushkey/) template better. The catch is the demo story: the speech stage, the Room mode places and the clinician quote belong to a captioning app, so a product without conversation must rework or delete them.
+Here is the lightweight version of the captioning page. It matches the heavier one in looks and scroll behaviour while skipping every animation library and every CDN script. Visitors fetch roughly 35 KB gzipped in a single file, whereas the GSAP version asks for roughly 80 KB and four more requests. Pick it when visitors should watch an app work before a download or free sign-up; a gadget with a pre-order button fits the [product launch](https://8b.com/templates/hushkey/) template better. The catch is the demo story: the speech stage, the Room mode places and the clinician quote belong to a captioning app, so a product without conversation must rework or delete them.
 
 ## Before you publish
 
@@ -82,7 +82,7 @@ This is the light build: the same look and scroll behaviour, with no animation l
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 135 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 113+ (it uses color-mix(), container query units, cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout, while any load-in or looping animation still plays; with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 130 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 113+ (it uses color-mix(), container query units, cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
 A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.27 from jsDelivr, 135 KB; its scroll motion also plays in Firefox. Use one of the two files.
 
