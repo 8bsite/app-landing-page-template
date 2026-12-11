@@ -1,0 +1,37 @@
+/* Tailwind CSS v4, without its Preflight reset: the template relies on browser defaults in places (link underlines,
+   heading sizes, button padding), and Preflight would change them. Layer order: Tailwind's theme, then this template,
+   then Tailwind's components and utilities, so a Tailwind class always wins over the template's own rules.
+   Keep these lines first. */
+@layer theme, base, template, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "../styles/tailwind-theme.css";
+/* The template's CSS, one file per block of the HTML version, in its original order: the order is the cascade. */
+@import "../styles/fonts.css";
+@import "../styles/layers.css";
+@import "../styles/tokens.css";
+@import "../styles/base.css";
+@import "../styles/system.css";
+@import "../styles/layout.css";
+@import "../styles/sections/nav.css";
+@import "../styles/sections/hero.css";
+@import "../styles/sections/listen.css";
+@import "../styles/sections/calls.css";
+@import "../styles/sections/tune.css";
+@import "../styles/sections/rooms.css";
+@import "../styles/sections/voices.css";
+@import "../styles/sections/setup.css";
+@import "../styles/sections/faq.css";
+@import "../styles/sections/start.css";
+@import "../styles/sections/contact.css";
+@import "../styles/sections/footer.css";
+@import "../styles/motion.css";
+@import "../styles/scenes/hero.css";
+@import "../styles/scenes/listen.css";
+@import "../styles/scenes/calls.css";
+@import "../styles/scenes/tune.css";
+@import "../styles/scenes/rooms.css";
+@import "../styles/scenes/voices.css";
+@import "../styles/scenes/setup.css";
+@import "../styles/scenes/start.css";
+@import "../styles/scenes/footer.css";

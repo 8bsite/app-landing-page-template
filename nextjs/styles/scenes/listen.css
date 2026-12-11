@@ -1,0 +1,37 @@
+/* scene:listen: from the HTML version's <style data-8b-part="scene:listen"> block */
+@property --listen-p { syntax: '<number>'; inherits: true; initial-value: 0; }
+@layer template.scenes {
+[data-8b-live] #listen { view-timeline: --listen-t1 block; view-timeline-inset: 0; }
+/* The stage: a tall hold with a sticky screen; --listen-p runs 0 → 1 while the stage is stuck (hold top at the top to its bottom at the bottom). */
+[data-8b-live] #listen .listen__hold { height: 250vh; view-timeline: --listen-hold block; view-timeline-inset: 0; animation-name: listen-p; animation-timeline: --listen-hold; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #listen .listen__stage { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; height: 100vh; padding-block: 5.5rem 2rem; }
+@keyframes listen-p { 0% { --listen-p: 0; } 100% { --listen-p: 1; } }
+/* Entry: the sheet widens and the heading arrives, from the section's top at the bottom of the view to 20%. */
+[data-8b-live] #listen .listen__sheet, [data-8b-live] #listen-title { animation-timeline: --listen-t1; animation-range: cover 0% cover 80vh; animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes listen-div-listen-sheet-clippath-d { 0% { clip-path: inset(0% 4% round 146px 146px 0px 0px); } 99.998% { clip-path: inset(0% 0.0008% round 56.018px 56.018px 0px 0px); } 100% { clip-path: inset(0% round 56px 56px 0px 0px); } }
+@keyframes listen-div-listen-sheet-clippath-m { 0% { clip-path: inset(0% 2.5% round 146px 146px 0px 0px); } 99.998% { clip-path: inset(0% 0.0005% round 56.018px 56.018px 0px 0px); } 100% { clip-path: inset(0% round 56px 56px 0px 0px); } }
+@keyframes listen-listen-title-translate-d { 0% { translate: 0px 22vh; } 100% { translate: 0px 0px; } }
+@keyframes listen-listen-title-translate-m { 0% { translate: 22vw 0px; } 100% { translate: 0px 0px; } }
+/* Join: the panels slide together while the hold rises into the view. */
+[data-8b-live] #listen .listen__panel--voice, [data-8b-live] #listen .listen__panel--read { animation-timeline: --listen-hold; animation-range: cover 0% cover 100vh; animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #listen .listen__panel--voice { --listen-join: -8vw; }
+[data-8b-live] #listen .listen__panel--read { --listen-join: 8vw; }
+@keyframes listen-join { 0% { translate: var(--listen-join) 0px; } 100% { translate: 0px 0px; } }
+/* Crossing: row i and its bar copy move together from the measured shift (--listen-dx / --listen-dy, the scene script) to rest, at 0.8 i of a timeline of 0.8 (n − 1) + 1.35. */
+[data-8b-live] #listen .listen__track > .listen__row { animation-name: listen-cross; animation-timeline: --listen-hold; animation-timing-function: linear(0, 0.0013, 0.005, 0.0112, 0.02, 0.0313, 0.045, 0.0612, 0.08, 0.1013, 0.125, 0.1512, 0.18, 0.2112, 0.245, 0.2813, 0.32, 0.3613, 0.405, 0.4512, 0.5, 0.5487, 0.595, 0.6388, 0.68, 0.7188, 0.755, 0.7887, 0.82, 0.8488, 0.875, 0.8988, 0.92, 0.9387, 0.955, 0.9688, 0.98, 0.9888, 0.995, 0.9988, 1); animation-fill-mode: both; animation-range: cover calc(100vh + (100% - 200vh) * 0.8 * var(--i) / (0.55 + 0.8 * var(--n))) cover calc(100vh + (100% - 200vh) * (0.8 * var(--i) + 1) / (0.55 + 0.8 * var(--n))); }
+@keyframes listen-cross { 0% { translate: var(--listen-dx, 0px) var(--listen-dy, 0px); } 100% { translate: 0px 0px; } }
+/* The voice waveform swells with the crossing: bar k scales to 1 − sin(πp) · 0.7 · (1 − |sin(0.45k + 18p)|). */
+[data-8b-live] #listen .listen__wave > i { scale: 1 calc(1 - sin(var(--listen-p) * pi) * 0.7 * (1 - max(sin(var(--listen-k, 0) * 0.45 + var(--listen-p) * 18), -1 * sin(var(--listen-k, 0) * 0.45 + var(--listen-p) * 18)))); }
+@media (min-width: 48rem) {
+  [data-8b-live] #listen .listen__sheet { animation-name: listen-div-listen-sheet-clippath-d; }
+  [data-8b-live] #listen-title { animation-name: listen-listen-title-translate-d; }
+  [data-8b-live] #listen .listen__panel--voice, [data-8b-live] #listen .listen__panel--read { animation-name: listen-join; }
+}
+@media (max-width: 47.99rem) {
+  [data-8b-live] #listen .listen__sheet { animation-name: listen-div-listen-sheet-clippath-m; }
+  [data-8b-live] #listen-title { animation-name: listen-listen-title-translate-m; }
+  [data-8b-live] #listen .listen__panel--voice, [data-8b-live] #listen .listen__panel--read { animation-name: listen-join; }
+  [data-8b-live] #listen .listen__panel--voice { --listen-join: -7vw; }
+  [data-8b-live] #listen .listen__panel--read { --listen-join: 7vw; }
+}
+}

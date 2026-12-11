@@ -1,0 +1,17 @@
+/* scene:setup: from the HTML version's <style data-8b-part="scene:setup"> block */
+@layer template.scenes {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-8b-live] #setup .setup__card { position: sticky; top: calc(var(--page-nav-h, 5.5rem) + var(--setup-i) * 1.25rem); }
+    @media (max-width: 47.99rem) {
+      [data-8b-live] #setup .setup__card { top: calc(var(--page-nav-h, 5.25rem) + var(--setup-i) * 0.75rem); }
+    }
+  }
+}
+@layer template.scenes {
+/* Card i steps back while card i + 1 arrives: from that card's natural top (--setup-from, measured on the non-sticky list) at the bottom of the view
+   to its natural top at its own sticky top (--setup-to = natural top − sticky top). The last card never moves. */
+[data-8b-live] #setup .setup__steps { view-timeline: --setup-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #setup .setup__steps > li:not(:last-child) { animation-name: setup-li-setup-card-scale, setup-li-setup-card-filter; animation-timeline: --setup-t1; animation-timing-function: linear; animation-fill-mode: both; transform: none; animation-range: cover var(--setup-from, 0px) cover calc(100vh + var(--setup-to, 0px)); }
+@keyframes setup-li-setup-card-scale { 0% { scale: 1; } 100% { scale: 0.92; } }
+@keyframes setup-li-setup-card-filter { 0% { filter: brightness(1); } 100% { filter: brightness(0.68); } }
+}

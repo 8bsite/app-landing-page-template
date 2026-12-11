@@ -1,0 +1,50 @@
+/* section:calls: from the HTML version's <style data-8b-part="section:calls"> block */
+@layer template.sections {
+  #calls { position: relative; isolation: isolate; color: var(--color-2); padding-block: var(--space-2) calc(var(--space-2) + 1rem); }
+  #calls .calls__inner { position: relative; z-index: 1; }
+  #calls .calls__head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 1.5rem 4rem; align-items: end; }
+  #calls .calls__head-copy { display: grid; gap: 1.75rem; justify-items: start; background: var(--color-6); }
+  #calls .calls__lead { color: var(--color-7); }
+  #calls .calls__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 4rem; margin-top: clamp(3rem, 6vw, 5rem); }
+  #calls .calls__item { display: flex; flex-direction: column; justify-content: center; gap: 0.625rem; min-height: 44vh; padding-left: 1.5rem; border-left: 0.125rem solid color-mix(in srgb, var(--color-2) 18%, transparent); }
+  #calls .calls__item .m-text-8 { max-width: 28rem; }
+  #calls .calls__aside { position: relative; pointer-events: none; }
+  #calls .calls__sticky { position: sticky; top: calc(50vh - 17.5rem); display: flex; justify-content: center; }
+  #calls .calls__device { pointer-events: auto; }
+  #calls .calls__device { transform-origin: 50% 60%; }
+  #calls .phone { font-size: 1rem; width: 17.5em; height: 35em; padding: 0.625em; border-radius: 2.75em; background: var(--color-1); box-shadow: var(--shadow-1); }
+  #calls .phone__screen { display: flex; flex-direction: column; gap: 0.75em; height: 100%; padding: 1.25em 0.875em 0.75em; overflow: hidden; border-radius: 2.15em; background: var(--color-2); color: var(--color-1); }
+  #calls .phone__top { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.25em 0.75em; }
+  #calls .phone__who { font-size: 1em; font-weight: 600; letter-spacing: -0.01em; }
+  #calls .phone__state { grid-column: 1; display: inline-flex; align-items: center; gap: 0.4em; font-size: 0.75em; color: var(--color-5); }
+  #calls .phone__dot { width: 0.5em; height: 0.5em; border-radius: 50%; background: var(--color-4); }
+  #calls .phone__end { grid-row: 1 / span 2; grid-column: 2; display: grid; place-items: center; width: 2.4em; height: 2.4em; border-radius: 50%; background: var(--color-4); }
+  #calls .phone__end svg { width: 1.2em; height: 1.2em; fill: none; stroke: var(--color-1); stroke-width: 2; stroke-linecap: round; }
+  #calls .phone__number { align-self: center; padding: 0.35em 0.8em; border-radius: var(--radius-3); background: var(--color-3); font-size: 0.75em; font-weight: 600; }
+  #calls .phone__log { display: flex; flex-direction: column; gap: 0.55em; flex: 1; }
+  #calls .phone__msg { display: grid; justify-items: start; gap: 0.25em; }
+  #calls .phone__msg--you { justify-items: end; }
+  #calls .phone__msg .m-caption, #calls .phone__msg .m-caption-2 { max-width: 88%; font-size: 0.8125em; box-shadow: none; }
+  #calls .phone__note, #calls .phone__cue { font-size: 0.6875em; color: var(--color-5); }
+  #calls .phone__cue { padding-left: 0.35em; }
+  #calls .phone__saved { display: flex; align-items: center; justify-content: center; gap: 0.4em; padding: 0.5em; border-radius: 0.9em; background: var(--color-3); font-size: 0.75em; font-weight: 600; }
+  #calls .phone__saved svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #calls .phone__bar { display: grid; grid-template-columns: repeat(4, 1fr); padding-top: 0.6em; border-top: 0.0625rem solid color-mix(in srgb, var(--color-1) 10%, transparent); }
+  #calls .phone__bar span { display: grid; justify-items: center; gap: 0.25em; font-size: 0.625em; color: var(--color-5); }
+  #calls .phone__bar span:first-child { color: var(--color-1); }
+  #calls .phone__bar svg { width: 1.6em; height: 1.6em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 47.99rem) {
+    #calls .calls__head { grid-template-columns: 1fr; }
+    #calls .calls__grid { grid-template-columns: 1fr; gap: 0; }
+    #calls .calls__aside, #calls .calls__list { grid-area: 1 / 1; }
+    #calls .calls__aside { z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; }
+    #calls .calls__sticky { top: auto; bottom: 0.5rem; }
+    #calls .phone { font-size: 0.66rem; height: 32.25em; }
+    #calls .phone__bar { display: none; }
+    #calls .phone__screen { gap: 0.45em; padding-top: 0.9em; }
+    #calls .phone__log { gap: 0.3em; }
+    #calls .phone__note { display: none; }
+    #calls .calls__list { padding-bottom: calc(32.25 * 0.66rem + 2.5rem); }
+    #calls .calls__item { min-height: 44vh; justify-content: flex-start; padding-top: 1.5rem; }
+  }
+}

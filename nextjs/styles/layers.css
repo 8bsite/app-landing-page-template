@@ -1,0 +1,2 @@
+/* layers: from the HTML version's <style data-8b-part="layers"> block */
+@layer template.tokens, template.base, template.atoms, template.layout, template.sections, template.scenes;

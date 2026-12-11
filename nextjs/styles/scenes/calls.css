@@ -1,0 +1,35 @@
+/* scene:calls: from the HTML version's <style data-8b-part="scene:calls"> block */
+@layer template.scenes {
+/* One timeline of 5.2 across the list: from the first item's top at the reading line (58% of the view, phones 52%) to the last item's bottom there.
+   The scene script measures the first item's offset in the list (--calls-top) and that distance (--calls-span); time t sits at
+   cover calc(100vh - line + top + span · t / 5.2) of the list's view timeline. */
+[data-8b-live] #calls { timeline-scope: --calls-list; view-timeline: --calls-t1 block; view-timeline-inset: 0; --calls-line: 58vh; }
+[data-8b-live] #calls .calls__list { view-timeline: --calls-list block; view-timeline-inset: 0; }
+/* Item i lights from 0.32 at i − 0.1, dims at i + 0.9, and all light again at 4.9. */
+[data-8b-live] #calls .calls__list > li { animation-name: calls-item-in, calls-item-out, calls-item-lit; animation-timeline: --calls-list; animation-timing-function: linear; animation-fill-mode: both, forwards, forwards; animation-range:
+  cover calc(100vh - var(--calls-line) + var(--calls-top, 0px) + var(--calls-span, 0px) * (var(--i) - 0.1) / 5.2) cover calc(100vh - var(--calls-line) + var(--calls-top, 0px) + var(--calls-span, 0px) * (var(--i) + 0.15) / 5.2),
+  cover calc(100vh - var(--calls-line) + var(--calls-top, 0px) + var(--calls-span, 0px) * (var(--i) + 0.9) / 5.2) cover calc(100vh - var(--calls-line) + var(--calls-top, 0px) + var(--calls-span, 0px) * (var(--i) + 1.15) / 5.2),
+  cover calc(100vh - var(--calls-line) + var(--calls-top, 0px) + var(--calls-span, 0px) * 4.9 / 5.2) cover calc(100vh - var(--calls-line) + var(--calls-top, 0px) + var(--calls-span, 0px)); }
+[data-8b-live] #calls .calls__list > li:first-child { animation-name: none, calls-item-out, calls-item-lit; }
+[data-8b-live] #calls .calls__list > li:last-child { animation-name: calls-item-in, none, none; }
+@keyframes calls-item-in { 0% { opacity: 0.32; } 100% { opacity: 1; } }
+@keyframes calls-item-out { 0% { opacity: 1; } 100% { opacity: 0.32; } }
+@keyframes calls-item-lit { 0% { opacity: 0.32; } 100% { opacity: 1; } }
+/* The phone's proof of step k rises in at k − 1 + 0.05 (a second node of the same step 0.18 later), for 0.3. */
+[data-8b-live] #calls .phone [data-step] { animation-name: calls-step; animation-timeline: --calls-list; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform-origin: 50% 100%; animation-range: cover calc(100vh - var(--calls-line) + var(--calls-top, 0px) + var(--calls-span, 0px) * var(--calls-at) / 5.2) cover calc(100vh - var(--calls-line) + var(--calls-top, 0px) + var(--calls-span, 0px) * (var(--calls-at) + 0.3) / 5.2); }
+[data-8b-live] #calls .phone [data-step="1"] { --calls-at: 0.05; }
+[data-8b-live] #calls .phone [data-step="2"] { --calls-at: 1.05; }
+[data-8b-live] #calls .phone [data-step="3"] { --calls-at: 2.05; }
+[data-8b-live] #calls .phone [data-step="4"] { --calls-at: 3.05; }
+[data-8b-live] #calls .phone [data-step="4"] ~ [data-step="4"] { --calls-at: 3.23; }
+[data-8b-live] #calls .phone [data-step="5"] { --calls-at: 4.05; }
+[data-8b-live] #calls .phone .phone__saved[data-step="5"] { --calls-at: 4.23; }
+@keyframes calls-step { 0% { opacity: 0; translate: 0px 14px; scale: 0.94; } 100% { opacity: 1; translate: 0px 0px; scale: 1; } }
+/* Exit: the phone shrinks, tilts and rises from the section's bottom at the bottom of the view to 30%. */
+[data-8b-live] #calls .calls__device { --calls-rise: -12vh; animation-name: calls-device-exit; animation-timeline: --calls-t1; animation-range: cover calc(100% - 100vh) cover calc(100% - 30vh); animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes calls-device-exit { 0% { translate: 0px 0px; rotate: 0deg; scale: 1; } 100% { translate: 0px var(--calls-rise); rotate: -7deg; scale: 0.8; } }
+@media (max-width: 47.99rem) {
+  [data-8b-live] #calls { --calls-line: 52vh; }
+  [data-8b-live] #calls .calls__device { --calls-rise: -8vh; }
+}
+}

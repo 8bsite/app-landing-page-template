@@ -1,0 +1,21 @@
+/* scene:start: from the HTML version's <style data-8b-part="scene:start"> block */
+@property --start-bar { syntax: '<number>'; inherits: true; initial-value: 0; }
+@layer template.scenes {
+[data-8b-live] #start .start__window, [data-8b-live] #start .start__window > img { animation-timeline: --start-t1; animation-range: cover 8vh cover 90vh; animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #start .start__window { view-timeline: --start-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #start .start__window > img { animation-name: start-div-start-window-img-scale; transform: none; }
+@keyframes start-div-start-window-clippath-d { 0% { clip-path: inset(15% 31% round 84px); } 99.998% { clip-path: inset(0.003% 0.0062% round 28.0112px); } 100% { clip-path: inset(0% round 28px); } }
+@keyframes start-div-start-window-clippath-m { 0% { clip-path: inset(22% 12% round 84px); } 99.998% { clip-path: inset(0.0044% 0.0024% round 28.0112px); } 100% { clip-path: inset(0% round 28px); } }
+@keyframes start-div-start-window-img-scale { 0% { scale: 1.32; } 100% { scale: 1; } }
+@media (min-width: 48rem) {
+  [data-8b-live] #start .start__window { animation-name: start-div-start-window-clippath-d; }
+}
+@media (max-width: 47.99rem) {
+  [data-8b-live] #start .start__window { animation-name: start-div-start-window-clippath-m; }
+}
+/* The heading is transcribed word by word: --start-bar 1 → 0 per word, staggered 0.16 of 0.5, from its top at 96% of the view to its bottom at 64%. */
+[data-8b-live] #start-title { view-timeline: --start-title block; }
+[data-8b-live] #start-title .w { position: relative; display: inline-block; color: color-mix(in srgb, currentColor calc(100% - var(--start-bar) * 100%), transparent); animation-name: start-bar; animation-timeline: --start-title; animation-timing-function: linear; animation-fill-mode: both; animation-range: cover calc(4vh + (100% - 68vh) * var(--i) * 0.16 / (0.34 + 0.16 * var(--n))) cover calc(4vh + (100% - 68vh) * (var(--i) * 0.16 + 0.5) / (0.34 + 0.16 * var(--n))); }
+[data-8b-live] #start-title .w::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 56%; translate: 0 -50%; border-radius: 0.25rem; background: repeating-linear-gradient(90deg, var(--color-4) 0 0.25rem, transparent 0.25rem 0.5rem); opacity: var(--start-bar); scale: 1 var(--start-bar); }
+@keyframes start-bar { 0% { --start-bar: 1; } 100% { --start-bar: 0; } }
+}

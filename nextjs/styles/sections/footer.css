@@ -1,0 +1,25 @@
+/* section:footer: from the HTML version's <style data-8b-part="section:footer"> block */
+@layer template.sections {
+  #footer { position: relative; isolation: isolate; color: var(--color-2); padding-top: var(--space-2); }
+  #footer > :not(.footer__sheet) { position: relative; z-index: 1; }
+  #footer .footer__inner { background: var(--color-1); }
+  #footer .footer__top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem; }
+  #footer .footer__pitch { display: grid; gap: 1.5rem; justify-items: start; max-width: 26rem; }
+  #footer .footer__pitch .m-text-4 { color: var(--color-9); }
+  #footer .footer__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  #footer .footer__col { display: grid; gap: 0.875rem; align-content: start; }
+  #footer .footer__col h2 { color: var(--color-9); }
+  #footer .footer__col ul { display: grid; gap: 0.625rem; }
+  #footer .footer__brand { display: flex; align-items: flex-end; gap: clamp(1rem, 3vw, 3rem); margin-top: clamp(4rem, 9vw, 8rem); overflow: clip; }
+  #footer .footer__logo { flex: none; width: clamp(5rem, 17vw, 15rem); height: auto; aspect-ratio: 40 / 28; fill: none; stroke-width: 3.2; stroke-linecap: round; margin-bottom: 0.08em; }
+  #footer .footer__logo-a { stroke: var(--color-4); }
+  #footer .footer__logo-b { stroke: var(--color-2); }
+  #footer .footer__word { font-size: min(28rem, (100vw - 2 * var(--space-1) - clamp(5rem, 17vw, 15rem) - clamp(1rem, 3vw, 3rem)) / (var(--len) * 0.46)); line-height: 0.8; padding-bottom: 0.06em; }
+  #footer .footer__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; margin-top: clamp(2rem, 4vw, 3rem); padding-block: 1.5rem 2rem; border-top: 0.0625rem solid color-mix(in srgb, var(--color-2) 14%, transparent); }
+  #footer .footer__legal ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+  #footer .footer__note { max-width: 46rem; margin-top: 0; padding-bottom: 2.5rem; }
+  @media (max-width: 47.99rem) {
+    #footer .footer__top { grid-template-columns: 1fr; }
+    #footer .footer__cols { grid-template-columns: 1fr 1fr; }
+  }
+}

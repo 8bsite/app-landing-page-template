@@ -1,0 +1,29 @@
+/* section:setup: from the HTML version's <style data-8b-part="section:setup"> block */
+@layer template.sections {
+  #setup { position: relative; isolation: isolate; color: var(--color-1); padding-block: var(--space-2); }
+  #setup > :not(.setup__sheet) { position: relative; z-index: 1; }
+  #setup .setup__head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 1.5rem 4rem; align-items: end; }
+  #setup .setup__head .m-text-4 { max-width: 28rem; color: var(--color-5); }
+  #setup .setup__steps { display: grid; gap: 1.25rem; margin-top: clamp(3rem, 6vw, 5rem); }
+  #setup .setup__card { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr) minmax(0, 5fr); gap: 1.5rem 3rem; align-items: center; min-height: clamp(19rem, 50vh, 28rem); padding: clamp(1.5rem, 4vw, 3.5rem); border-radius: var(--radius-2); transform-origin: 50% 0%; }
+  #setup .setup__card:nth-child(1) { background: var(--color-2); }
+  #setup .setup__card:nth-child(2) { background: var(--color-4); }
+  #setup .setup__card:nth-child(3) { background: var(--color-1); color: var(--color-2); }
+  #setup .setup__num { font-size: clamp(5rem, 11vw, 9.5rem); line-height: 0.8; }
+  #setup .setup__copy { display: grid; gap: 0.75rem; max-width: 26rem; }
+  #setup .setup__ui { display: grid; gap: 0.625rem; justify-items: start; padding: 1.25rem; border-radius: var(--radius-4); background: color-mix(in srgb, currentColor 7%, transparent); }
+  #setup .setup__check { display: flex; align-items: center; gap: 0.625rem; }
+  #setup .setup__check svg { width: 1.375rem; height: 1.375rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #setup .setup__option { display: flex; justify-content: space-between; align-items: center; gap: 1rem; width: 100%; padding: 0.75rem 1rem; border-radius: 0.875rem; border: 0.0625rem solid color-mix(in srgb, currentColor 25%, transparent); }
+  #setup .setup__option--on { background: var(--color-1); color: var(--color-2); border-color: var(--color-1); }
+  #setup .setup__ui .m-caption-2 { justify-self: end; }
+  @media (max-width: 63.99rem) {
+    #setup .setup__card { grid-template-columns: auto minmax(0, 1fr); }
+    #setup .setup__ui { grid-column: 1 / -1; }
+  }
+  @media (max-width: 47.99rem) {
+    #setup .setup__head { grid-template-columns: 1fr; }
+    #setup .setup__card { grid-template-columns: 1fr; gap: 1.25rem; min-height: 0; }
+    #setup .setup__num { font-size: 4.5rem; }
+  }
+}

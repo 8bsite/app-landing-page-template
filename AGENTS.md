@@ -10,7 +10,7 @@ curl -LO https://raw.githubusercontent.com/8bsite/app-landing-page-template/main
 curl -LO https://raw.githubusercontent.com/8bsite/app-landing-page-template/main/LICENSE
 curl -LO https://raw.githubusercontent.com/8bsite/app-landing-page-template/main/CREDITS.md
 ```
-Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previews/`.
+Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews/` or `nextjs/`. `nextjs/` is the same page as a Next.js project with Tailwind CSS v4 set up, for a React app or an AI builder such as Lovable, v0 or Bolt; it has its own README.md and AGENTS.md. Work in one of the two.
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).

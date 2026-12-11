@@ -1,0 +1,18 @@
+/* section:start: from the HTML version's <style data-8b-part="section:start"> block */
+@layer template.sections {
+  #start { position: relative; isolation: isolate; color: var(--color-2); padding-block: clamp(3.5rem, 7vw, 6rem); }
+  #start > :not(.start__sheet) { position: relative; z-index: 1; }
+  #start .start__inner { display: grid; }
+  #start .start__window, #start .start__copy { grid-area: 1 / 1; }
+  #start .start__window { position: relative; overflow: hidden; height: min(86vh, 50rem); min-height: 34rem; background: var(--color-8); clip-path: inset(0% 0% 0% 0% round var(--radius-2)); }
+  #start .start__window img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 30%; }
+  #start .start__window::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--color-1) 72%, transparent), color-mix(in srgb, var(--color-1) 20%, transparent) 55%, transparent 75%); }
+  #start .start__copy { position: relative; z-index: 2; align-self: end; display: grid; gap: 1.5rem; justify-items: start; max-width: 34rem; padding: clamp(1.75rem, 4.5vw, 4rem); }
+  #start .start__copy .m-text-4 { max-width: 26rem; }
+  #start .start__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
+  @media (max-width: 47.99rem) {
+    #start .start__window { height: min(88vh, 42rem); }
+    #start .start__window img { object-position: 68% 30%; }
+    #start .start__window::after { background: linear-gradient(0deg, color-mix(in srgb, var(--color-1) 85%, transparent), color-mix(in srgb, var(--color-1) 30%, transparent) 60%, transparent); }
+  }
+}

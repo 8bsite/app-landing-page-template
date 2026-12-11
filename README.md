@@ -63,13 +63,13 @@ No agent? Click **[Use this template](https://github.com/new?template_name=app-l
 ## Questions
 
 **Does this website app template include the app itself?**  
-No. It is only the website for an app: one MIT licensed HTML file that you host anywhere. The phone on the page is drawn in HTML and CSS, so it shows a captioned call but runs nothing. Your real app lives in an app store or behind your own sign-up page, and you point the buttons there. In v0, [one button loads these files](https://8b.com/templates/for-v0/).
+No. It is only the website for an app: one MIT licensed HTML file that you host anywhere. The phone on the page is drawn in HTML and CSS, so it shows a captioned call but runs nothing. Your real app lives in an app store or behind your own sign-up page, and you point the buttons there. In v0, one button among the [v0 templates](https://8b.com/templates/for-v0/) loads these files.
 
 **Can I use it as a SaaS landing page template?**  
 Yes. For a SaaS website template the question is whether your features can be shown one at a time on a screen. If so, replace the captioning demo with your own: the call on the phone, the eight settings rows and the five in-person places. AGENTS.md has the steps for removing a section you do not need.
 
 **Does it include App Store and Google Play badges?**  
-No. The nav, menu, hero, calls and footer calls to action only jump to the closing call to action, and the button inside it scrolls back up to the hero. Replace each target with your store page or sign-up URL, and add the official store badges.
+No. The nav, menu, hero, calls and footer calls to action only jump to the closing call to action, and the button inside it scrolls back up to the hero. Replace each target with your store page or sign-up URL, and add the official store badges. If your app runs on Next.js, the nextjs folder has the same sections ready as the [Next.js landing page for an app](https://8b.com/templates/nextjs-landing-page/) that sits beside it.
 
 ## Is it the right base?
 
@@ -79,6 +79,15 @@ Here is the lightweight version of the captioning page. It matches the heavier o
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, email, form) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/app-landing-page-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

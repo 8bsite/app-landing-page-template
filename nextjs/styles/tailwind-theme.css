@@ -1,0 +1,83 @@
+/* Tailwind CSS v4 names for this template's colours and fonts (colour names are the roles in its DESIGN.md).
+   Each one points at the template's own custom property in tokens.css: change the token there, and the template and every
+   Tailwind class that uses it change together. font-sans is the body font, so new parts get it by default. */
+@theme inline {
+  --color-primary: var(--color-1);
+  --color-on-surface: var(--color-1);
+  --color-surface: var(--color-2);
+  --color-surface-deep: var(--color-3);
+  --color-tertiary: var(--color-4);
+  --color-caption: var(--color-5);
+  --color-secondary: var(--color-6);
+  --color-navy-text: var(--color-7);
+  --color-night: var(--color-8);
+  --color-muted-on-dark: var(--color-9);
+  --font-host-grotesk: var(--font-1);
+  --font-sans: var(--font-1);
+
+  /* shadcn/ui's names (bg-background, text-muted-foreground, border-input, ring-ring...) and corner radius, mapped to
+     this template. */
+  --color-background: var(--color-2);
+  --color-foreground: var(--color-1);
+  --color-card: var(--color-2);
+  --color-card-foreground: var(--color-1);
+  --color-popover: var(--color-2);
+  --color-popover-foreground: var(--color-1);
+  --color-primary-foreground: var(--color-2);
+  --color-secondary-foreground: var(--color-2);
+  --color-muted: color-mix(in srgb, var(--color-1) 7%, var(--color-2));
+  --color-muted-foreground: color-mix(in srgb, var(--color-1) 62%, var(--color-2));
+  --color-accent: color-mix(in srgb, var(--color-1) 7%, var(--color-2));
+  --color-accent-foreground: var(--color-1);
+  --color-destructive: var(--color-red-600);
+  --color-border: color-mix(in srgb, var(--color-1) 15%, var(--color-2));
+  --color-input: var(--color-1);
+  --color-ring: var(--color-1);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+}
+
+@layer base {
+  /* The same names as plain custom properties, for components that read them directly (shadcn/ui's toasts read
+     --popover and --border). */
+  :root {
+    --background: var(--color-2);
+    --foreground: var(--color-1);
+    --card: var(--color-2);
+    --card-foreground: var(--color-1);
+    --popover: var(--color-2);
+    --popover-foreground: var(--color-1);
+    --primary: var(--color-1);
+    --primary-foreground: var(--color-2);
+    --secondary: var(--color-6);
+    --secondary-foreground: var(--color-2);
+    --muted: color-mix(in srgb, var(--color-1) 7%, var(--color-2));
+    --muted-foreground: color-mix(in srgb, var(--color-1) 62%, var(--color-2));
+    --accent: color-mix(in srgb, var(--color-1) 7%, var(--color-2));
+    --accent-foreground: var(--color-1);
+    --destructive: var(--color-red-600);
+    --border: color-mix(in srgb, var(--color-1) 15%, var(--color-2));
+    --input: var(--color-1);
+    --ring: var(--color-1);
+    --radius: 0px;
+  }
+
+  /* Browser defaults cleared inside shadcn/ui components only (each carries data-slot), as its Preflight would; the
+     template keeps the defaults it relies on. */
+  :where([data-slot], [data-slot] *), :where([data-slot], [data-slot] *)::before, :where([data-slot], [data-slot] *)::after {
+    box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; border-color: color-mix(in srgb, var(--color-1) 15%, var(--color-2));
+  }
+  :where([data-slot]:is(button, input, select, optgroup, textarea), [data-slot] :is(button, input, select, optgroup, textarea)) {
+    font: inherit; font-feature-settings: inherit; font-variation-settings: inherit; letter-spacing: inherit; color: inherit; border-radius: 0; background-color: transparent; opacity: 1;
+  }
+  :where([data-slot]:is(h1, h2, h3, h4, h5, h6), [data-slot] :is(h1, h2, h3, h4, h5, h6)) { font-size: inherit; font-weight: inherit; }
+  :where([data-slot]:is(a), [data-slot] a) { color: inherit; text-decoration: inherit; }
+  :where([data-slot]:is(ol, ul, menu), [data-slot] :is(ol, ul, menu)) { list-style: none; }
+  :where([data-slot]:is(img, svg, video, canvas, iframe), [data-slot] :is(img, svg, video, canvas, iframe)) { display: block; vertical-align: middle; }
+  :where([data-slot]:is(img, video), [data-slot] :is(img, video)) { max-width: 100%; height: auto; }
+  :where([data-slot]:is(textarea), [data-slot] textarea) { resize: vertical; }
+  :where([data-slot]:is(table), [data-slot] table) { border-collapse: collapse; text-indent: 0; border-color: inherit; }
+  :where([data-slot], [data-slot] *)::placeholder { opacity: 1; color: color-mix(in oklab, currentColor 50%, transparent); }
+}
