@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Friday at ten` is 13, `works for me.` is 13, `Linea` is 5.
 - The phone, the waveform, the settings controls and the step cards are HTML and CSS, not images: change their text in place and recolour them through the CSS variables.
 - The contact form's thank-you and error texts are in data-msg-ok and data-msg-error on the <form>.
@@ -53,9 +53,9 @@ All demo text, never to be invented:
 ## Known limits
 - The second hero caption chip shows only from 1440 px wide; below that there is no free area of the photo for it.
 - On phones the docked phone in calls is compact (no controls row, small caption text); the same sentence is shown large in caption-styles.
-- The voice-to-text stage, the in-person track and the stacked steps move only in browsers with CSS scroll-driven animations and with motion allowed; in Firefox today, with reduced motion or without JavaScript they show their finished plain layouts (joined panels with the captions on the reading side, a grid of the five places, a column of steps).
+- The voice-to-text stage, the in-person track and the stacked steps move only in browsers with CSS scroll-driven animations and with motion allowed; in older browsers, with reduced motion or without JavaScript they show their finished plain layouts (joined panels with the captions on the reading side, a grid of the five places, a column of steps).
 - Some counts are fixed in the CSS: three caption rows in voice-to-text, five features in calls (each with its own step on the phone), eight settings in caption-styles and three step cards in how-it-works. They are built for those counts: adding or removing items there needs CSS changes; the other lists number themselves.
 - Without JavaScript the phone menu button cannot open the overlay; the links stay reachable in the footer.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Linea left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Linea left only in class names.
