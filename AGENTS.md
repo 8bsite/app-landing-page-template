@@ -21,7 +21,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 - The text-message link uses sms: (not tel:); replace the number in both the href and the visible text.
 - Colours and fonts are variables in `:root` (`data-8b-part="tokens"`): `--color-1` #1b1411 (espresso text and dark bands), `--color-2` #faf5f0 (warm paper background), `--color-3` #eee5dc (deeper paper bands and review cards), `--color-4` #33cc7a (green buttons, your captions, curved lines), `--color-5` #66574f (muted body text), `--color-6` #1f3954 (navy hero and calls band), `--color-7` #bacde0 (pale blue text on navy), `--color-8` #2e241f (dark brown fill behind the place photos, the closing photo and the Room mode pill), `--color-9` #b8aba3 (muted text on espresso); body text needs 4.5:1 contrast.
 - With reduced motion the page must read in full.
-- Keep the header comment and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
+- Keep the header comment (its copyright notice is the one condition of the MIT license) and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
 
 ## Replace
 - `data-8b-placeholder` (og-image, favicon, phone, email, form): real value in, attribute out; no value, remove the row (no image: drop `og:image`, set `twitter:card` to `summary`).
